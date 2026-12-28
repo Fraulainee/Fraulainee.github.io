@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elaine · Robotics & Computer Engineering</title>
+<meta name="description" content="Portfolio of Elaine (Fraulainee): robotics, LiDAR perception, UAV-UGV systems and engineering software.">
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#131722; --muted:#5c6577; --line:#dfe3ea; --accent:#0b7a6e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0c0f15; --card:#141923; --ink:#e8ecf4; --muted:#96a0b5; --line:#252c3a; --accent:#3fd6c1; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding-left:24px; padding-right:24px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .mono { font-family:ui-monospace,"Cascadia Code",Consolas,monospace; }
+
+  nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:22px; padding-bottom:22px; }
+  nav strong { letter-spacing:.02em; }
+  nav div a { margin-left:22px; color:var(--muted); }
+
+  header { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding-top:40px; padding-bottom:64px; }
+  .who { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+  .who img { width:64px; height:64px; border-radius:50%; border:2px solid var(--accent); }
+  .who span { color:var(--muted); font-size:14px; }
+  h1 { font-size:clamp(34px,5.4vw,56px); line-height:1.08; letter-spacing:-.03em; margin-bottom:18px; }
+  h1 em { font-style:normal; color:var(--accent); }
+  header p { color:var(--muted); max-width:52ch; }
+  .buttons { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--accent); border-radius:8px; padding:10px 20px; font-weight:600; }
+  .btn.solid { background:var(--accent); color:var(--bg); }
+  .btn:hover { text-decoration:none; filter:brightness(1.1); }
+  .scope { background:#080c12; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  canvas { display:block; width:100%; aspect-ratio:1; }
+
+  section { padding-top:48px; padding-bottom:16px; }
+  h2 { font-size:26px; letter-spacing:-.02em; margin-bottom:22px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; }
+  .card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; color:var(--ink); transition:transform .15s,border-color .15s; }
+  a.card:hover { text-decoration:none; transform:translateY(-3px); border-color:var(--accent); }
+  .card small { color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+  .card h3 { font-size:18px; margin:6px 0 8px; }
+  .card p { color:var(--muted); font-size:14.5px; flex:1; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .tags span { font-size:12px; border:1px solid var(--line); border-radius:99px; padding:2px 10px; color:var(--muted); }
+
+  .skills h3 { font-size:15px; }
+
+  .more { list-style:none; border-top:1px solid var(--line); }
+  .more li { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .more span { color:var(--muted); font-size:14px; text-align:right; }
+
+  footer { margin-top:56px; border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:14px; }
+
+  @media (max-width:760px) { header { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <strong class="mono">Fraulainee</strong>
+  <div><a href="#projects">Projects</a><a href="#toolkit">Toolkit</a><a href="https://github.com/Fraulainee">GitHub ↗</a></div>
+</nav>
+
+<header class="wrap">
+  <div>
+    <div class="who">
+      <img src="https://avatars.githubusercontent.com/u/102586189?v=4" alt="Elaine's avatar">
+      <span>Computer Engineer (2023) · MS Robotics<br>MSU - Iligan Institute of Technology, Philippines</span>
+    </div>
+    <h1>Hi, I'm Elaine. I build robots that <em>sense</em> and <em>navigate</em>.</h1>
+    <p>I work on LiDAR perception, aerial and ground robot coordination, robot control in simulation, and the desktop software that turns field data into something people can use.</p>
+    <div class="buttons">
+      <a class="btn solid" href="#projects">See my work</a>
+      <a class="btn" href="https://github.com/Fraulainee?tab=repositories">All repositories</a>
+    </div>
+  </div>
+  <div class="scope"><canvas id="scan" role="img" aria-label="Animated LiDAR scan of a room"></canvas></div>
+</header>
+
+<main class="wrap">
+  <section id="projects">
+    <h2>Featured projects</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/Fraulainee/3D_LiDAR_System">
+        <small>Perception & control</small><h3>3D LiDAR System</h3>
+        <p>Autonomous flipper control and 3D mapping, with RANSAC-based stair detection and servo communication.</p>
+        <div class="tags"><span>Python</span><span>ROS</span><span>LiDAR</span><span>Arduino</span><span>Pixhawk</span></div>
+      </a>
+      <a class="card" href="https://github.com/Fraulainee/UAV-UGV">
+        <small>Aerial-ground robotics · ★ 3</small><h3>UAV–UGV Alignment</h3>
+        <p>A drone detects a ground robot with YOLOv5 oriented bounding boxes and aligns to it, tested in Gazebo with ArduPilot.</p>
+        <div class="tags"><span>ROS Noetic</span><span>Gazebo</span><span>ArduPilot</span><span>YOLOv5-OBB</span></div>
+      </a>
+      <a class="card" href="https://github.com/Fraulainee/Road-Inspection-Routing">
+        <small>Engineering software</small><h3>Road Inspection App</h3>
+        <p>Infraspex desktop app for recording road defects by project, segment and chainage, with forms for asphalt, concrete and gravel.</p>
+        <div class="tags"><span>Electron</span><span>React</span><span>JavaScript</span></div>
+      </a>
+      <a class="card" href="https://github.com/Fraulainee/webots_fuzzy">
+        <small>Path planning</small><h3>Fuzzy Navigation</h3>
+        <p>A 288-rule fuzzy logic controller that mimics the Artificial Potential Field algorithm for mobile robot navigation.</p>
+        <div class="tags"><span>C</span><span>Python</span><span>Webots</span><span>Fuzzy logic</span></div>
+      </a>
+      <a class="card" href="https://github.com/Fraulainee/mujoco_examples">
+        <small>Legged robots</small><h3>Go2 Controllers in MuJoCo</h3>
+        <p>Standing, trotting, stepping and keyboard driving controllers for a quadruped, in Python, C++ and ROS 2.</p>
+        <div class="tags"><span>MuJoCo</span><span>Python</span><span>C++</span><span>ROS 2</span></div>
+      </a>
+      <a class="card" href="https://github.com/Fraulainee/Sonar-UI-PySide2">
+        <small>Operator interface</small><h3>Sonar UI</h3>
+        <p>A PySide2 interface experiment with GPS readout and a Leaflet map.</p>
+        <div class="tags"><span>Python</span><span>PySide2</span><span>Leaflet</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <h2>Toolkit</h2>
+    <div class="grid skills">
+      <div class="card"><h3>Robotics</h3><div class="tags"><span>ROS</span><span>ROS 2</span><span>Gazebo</span><span>Webots</span><span>MuJoCo</span><span>ArduPilot</span><span>MAVROS</span></div></div>
+      <div class="card"><h3>Perception & AI</h3><div class="tags"><span>Livox LiDAR</span><span>RANSAC</span><span>YOLOv5</span><span>Fuzzy logic</span></div></div>
+      <div class="card"><h3>Software</h3><div class="tags"><span>Python</span><span>C / C++</span><span>JavaScript</span><span>React</span><span>Electron</span><span>PySide2</span><span>HTML / CSS</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Also on my GitHub</h2>
+    <ul class="more">
+      <li><a href="https://github.com/Fraulainee/robot_kinematics">Robot kinematics & dynamics</a><span>Notes and reports</span></li>
+      <li><a href="https://github.com/Fraulainee/Rutting_UI_Python">Rutting UI</a><span>2D LiDAR road rutting, in Python</span></li>
+      <li><a href="https://github.com/Fraulainee/LiDAR-mapping-test">LiDAR mapping tests</a><span>Livox SDK and ROS driver</span></li>
+      <li><a href="https://github.com/Fraulainee/Socket-project">Socket project</a><span>Python server; C, C++ and Java clients</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">Elaine · Philippines · <a href="https://github.com/Fraulainee">github.com/Fraulainee</a></div></footer>
+
+<script>
+// Simulated 2D LiDAR: rays from the centre hit walls and boxes, and hits fade until rescanned.
+const c = document.getElementById('scan'), g = c.getContext('2d');
+const S = 600, mid = S / 2, N = 360;
+c.width = c.height = S;
+const segs = [];
+const poly = pts => pts.forEach((p, i) => segs.push([p, pts[(i + 1) % pts.length]]));
+poly([[50,70],[420,50],[430,150],[550,160],[540,540],[60,550]]);
+poly([[130,150],[210,150],[210,210],[130,210]]);
+poly([[400,380],[470,360],[490,430],[420,450]]);
+poly([[150,420],[190,390],[230,430],[180,470]]);
+
+const hits = Array.from({length: N}, (_, i) => {
+  const a = i / N * Math.PI * 2, dx = Math.cos(a), dy = Math.sin(a);
+  let best = S;
+  for (const [[x1,y1],[x2,y2]] of segs) {
+    const ex = x2 - x1, ey = y2 - y1, d = dx * ey - dy * ex;
+    if (!d) continue;
+    const t = ((x1 - mid) * ey - (y1 - mid) * ex) / d;
+    const u = ((x1 - mid) * dy - (y1 - mid) * dx) / d;
+    if (t > 0 && u >= 0 && u <= 1) best = Math.min(best, t);
+  }
+  return {a, x: mid + dx * best, y: mid + dy * best};
+});
+
+function draw(sweep, still) {
+  g.fillStyle = '#080c12'; g.fillRect(0, 0, S, S);
+  g.strokeStyle = 'rgba(63,214,193,.14)';
+  for (let r = 70; r <= 280; r += 70) { g.beginPath(); g.arc(mid, mid, r, 0, 7); g.stroke(); }
+  for (const h of hits) {
+    const age = (sweep - h.a + Math.PI * 2) % (Math.PI * 2);
+    g.fillStyle = `rgba(63,214,193,${still ? .9 : Math.max(.15, 1 - age / 5.5)})`;
+    g.fillRect(h.x - 2, h.y - 2, 4, 4);
+  }
+  if (!still) {
+    const h = hits[Math.floor(sweep / (Math.PI * 2) * N) % N];
+    g.strokeStyle = 'rgba(63,214,193,.8)';
+    g.beginPath(); g.moveTo(mid, mid); g.lineTo(h.x, h.y); g.stroke();
+  }
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(mid, mid, 6, 0, 7); g.fill();
+}
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(0, true);
+else requestAnimationFrame(function loop(t) {
+  draw((t / 1000 * 1.6) % (Math.PI * 2));
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
